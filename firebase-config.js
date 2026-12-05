@@ -7,14 +7,13 @@ import { getAnalytics } from "firebase/analytics";
 // Your web app's Firebase configuration
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "AIzaSyAVff7-P-seAKWiTysTGBiTunJHIBO1lw4",
-  authDomain: "revival-harvest-ministry-1beec.firebaseapp.com",
-  databaseURL: "https://revival-harvest-ministry-1beec-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "revival-harvest-ministry-1beec",
-  storageBucket: "revival-harvest-ministry-1beec.firebasestorage.app",
-  messagingSenderId: "588684913981",
-  appId: "1:588684913981:web:5f18621e753e136ce92954",
-  measurementId: "G-YZFDH4CP1E"
+  apiKey: "AIzaSyBgtjUeKcsD3USQ2xc3FPKRirwUr8Ow3SE",
+  authDomain: "revival-harvest-ministry.firebaseapp.com",
+  projectId: "revival-harvest-ministry",
+  storageBucket: "revival-harvest-ministry.firebasestorage.app",
+  messagingSenderId: "412272498529",
+  appId: "1:412272498529:web:85dcbd2424cf5e7a5b1720",
+  measurementId: "G-C0QY1N16D7"
 };
 
 // Initialize Firebase
