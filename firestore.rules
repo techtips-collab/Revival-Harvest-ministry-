@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isUser() { return request.auth != null && exists(/databases/$(database)/documents/users/$(request.auth.uid)); }
+    function me() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function admin() { return isUser() && me().role == 'admin'; }
+    function own(b) { return isUser() && me().role == 'branch' && me().branch == b && exists(/databases/$(database)/documents/branches/$(b)); }
+
+    match /users/{id} {
+      allow read: if request.auth != null && (request.auth.uid == id || admin());
+      allow write: if admin();
+    }
+    match /branches/{id} {
+      allow read: if true;
+      allow create, delete: if admin();
+      allow update: if admin() || own(id);
+    }
+    match /{kind}/{id} {
+      allow read: if kind in ['live','articles','notices','events']
+        || (kind in ['finance','members','committee','attendance','certificates','messages'] && (admin() || own(resource.data.branch)));
+      allow create: if kind in ['live','articles','notices','events','finance','members','committee','attendance','certificates','messages']
+        && (admin() || own(request.resource.data.branch));
+      allow update: if kind in ['live','articles','notices','events','finance','members','committee','attendance','certificates','messages']
+        && (admin() || (own(resource.data.branch) && own(request.resource.data.branch)));
+      allow delete: if kind in ['live','articles','notices','events','finance','members','committee','attendance','certificates','messages']
+        && (admin() || own(resource.data.branch));
+    }
+    match /messages/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['branch','title','phone','type','body','date'])
+        && request.resource.data.branch is string
+        && request.resource.data.title is string && request.resource.data.title.size() > 0 && request.resource.data.title.size() <= 100
+        && request.resource.data.phone is string && request.resource.data.phone.size() <= 20
+        && request.resource.data.type is string && request.resource.data.type.size() <= 30
+        && request.resource.data.body is string && request.resource.data.body.size() > 0 && request.resource.data.body.size() <= 3000
+        && request.resource.data.date is string && request.resource.data.date.size() <= 10;
+    }
+  }
+}
